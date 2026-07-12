@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         AWS Timestamp converter
 // @namespace    http://tampermonkey.net/
-// @version      2025-09-16
+// @version      2026-07-12T12:41:50.974Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://*.console.aws.amazon.com/dynamodbv2/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=amazon.com
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/awsTimestampConverter.js
 // ==/UserScript==
 
 "use strict";

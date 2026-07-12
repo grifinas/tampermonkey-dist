@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         Highlight Selected Text
 // @namespace    https://tampermonkey.net/
-// @version      1.0
+// @version      2026-07-12T12:41:50.974Z
 // @description  Highlight selected text with a red background using a keybind
 // @match        *://*/*
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/highlighter.js
 // ==/UserScript==
 
 "use strict";

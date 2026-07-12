@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         IMG resize/focus
 // @namespace    http://tampermonkey.net/
-// @version      2024-11-06
+// @version      2026-07-12T12:41:50.974Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://rule34.xxx/*
 // @icon         data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/imgResize.js
 // ==/UserScript==
 
 "use strict";

@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Unmute next video
 // @namespace    http://tampermonkey.net/
-// @version      2026-02-05
+// @version      2026-07-12T12:41:50.974Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://hugelol.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=hugelol.com
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/hugelolUnmute.js
 // ==/UserScript==
 
 "use strict";

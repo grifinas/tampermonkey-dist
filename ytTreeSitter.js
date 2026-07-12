@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT tree sitter
 // @namespace    http://tampermonkey.net/
-// @version      2025-02-25
+// @version      2026-07-12T12:41:50.974Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*

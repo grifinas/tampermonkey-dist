@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         Not fucking interested
 // @namespace    http://tampermonkey.net/
-// @version      2025-02-25
+// @version      2026-07-12T12:41:50.974Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/notFuckingInterested.js
 // ==/UserScript==
 
 "use strict";
