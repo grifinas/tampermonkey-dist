@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PoE deal finder
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T12:48:06.506Z
+// @version      2026-07-12T15:53:21.276Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.pathofexile.com/trade/search/*

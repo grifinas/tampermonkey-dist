@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         YT tree sitter
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T12:48:06.506Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @grant        none
+// @version      2026-07-12T15:53:21.276Z
 // @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/ytTreeSitter.js
 // @downloadURL https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/ytTreeSitter.js
 // ==/UserScript==
@@ -571,6 +571,11 @@
         dynamic: false,
         children: [
           {
+            selector: "#logo",
+            label: "Logo",
+            dynamic: false
+          },
+          {
             selector: ".ytSearchboxComponentInput.yt-searchbox-input",
             label: "Search",
             dynamic: false
@@ -621,6 +626,18 @@
             children: [
               {
                 selector: "yt-lockup-view-model",
+                label: "Video",
+                dynamic: true
+              }
+            ]
+          },
+          {
+            selector: "ytd-two-column-search-results-renderer",
+            label: "Search Results",
+            dynamic: false,
+            children: [
+              {
+                selector: "#contents > *",
                 label: "Video",
                 dynamic: true
               }

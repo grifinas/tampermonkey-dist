@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name         Asana breakdown
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T12:48:06.506Z
+// @version      2026-07-12T15:53:21.276Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://app.asana.com/1/*/project/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=asana.com
-// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey/main/dist/asanaBreakdown.js
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/asanaBreakdown.js
 // @downloadURL https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/asanaBreakdown.js
 // ==/UserScript==
 
