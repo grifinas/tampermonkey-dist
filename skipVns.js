@@ -1,13 +1,14 @@
 // ==UserScript==
 // @name         Skip VNs
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T12:41:50.974Z
+// @version      2026-07-12T12:48:06.506Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://itch.io/games/tag-adult
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=itch.io
 // @grant        none
 // @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/skipVns.js
+// @downloadURL https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/skipVns.js
 // ==/UserScript==
 
 "use strict";

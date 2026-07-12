@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch stream
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T12:41:50.974Z
+// @version      2026-07-12T12:48:06.506Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.twitch.tv/*
@@ -10,6 +10,7 @@
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=twitch.tv
 // @grant        GM_xmlhttpRequest
 // @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/twitchStream.js
+// @downloadURL https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/twitchStream.js
 // ==/UserScript==
 
 "use strict";
