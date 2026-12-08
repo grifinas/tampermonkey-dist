@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ytSpeedup
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:40:15.780Z
+// @version      2026-12-08T16:58:53.020Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*

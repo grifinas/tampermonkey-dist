@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT thumbnail replacer
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:40:15.780Z
+// @version      2026-12-08T16:58:53.020Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*
@@ -48,24 +48,6 @@
     }
   });
 
-  // src/lib/debounce.ts
-  function debounce(callback, wait = 1e3) {
-    const thisCall = callId;
-    callId++;
-    setTimeout(() => {
-      if (thisCall + 1 === callId) {
-        callback();
-      }
-    }, wait);
-  }
-  var callId;
-  var init_debounce = __esm({
-    "src/lib/debounce.ts"() {
-      "use strict";
-      callId = 0;
-    }
-  });
-
   // src/lib/logger.ts
   var Logger;
   var init_logger = __esm({
@@ -88,30 +70,15 @@
     "src/entry/ytThumbnailReplacer.ts"() {
       init_qq();
       init_string();
-      init_debounce();
       init_logger();
       var logger = new Logger("yt-thumbnail-replacer");
       (function() {
         "use strict";
-        hookOnContent();
+        setInterval(handleListLoad, 1e3);
       })();
-      var observer = new MutationObserver(() => debounce(handleListLoad));
-      function hookOnContent(i = 0) {
-        if (i > 25) {
-          console.log("giving up");
-          return;
-        }
-        const content = document.querySelector("#contents");
-        if (content === null) {
-          setTimeout(() => hookOnContent(i + 1), 500);
-        } else {
-          observer.observe(content, { childList: true, subtree: true });
-          handleListLoad();
-        }
-      }
       function handleListLoad() {
-        logger.log("handling list load");
-        const thumbnails = Array.from(qq("yt-thumbnail-view-model img"));
+        const thumbnails = Array.from(qq("yt-thumbnail-view-model img.ytCoreImageLoaded:not(.tm-yt-replaced)"));
+        logger.log("handling list load", thumbnails.length);
         thumbnails.forEach((thumbnail) => {
           const { src } = thumbnail;
           if (!src) return;
@@ -120,6 +87,7 @@
             const [pathPart] = splitAtLast(url.pathname, "/");
             thumbnail.src = `https://${url.hostname}${pathPart}/hq3.jpg${url.search}`;
             thumbnail.style.borderLeft = "2px solid green";
+            thumbnail.classList.add("tm-yt-replaced");
           } catch (e) {
             console.log("Failed to make url for", thumbnail, e);
           }

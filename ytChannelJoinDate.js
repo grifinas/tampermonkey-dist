@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT channel join date
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:40:15.780Z
+// @version      2026-12-08T16:58:53.020Z
 // @description  Show each channel's join date on the YouTube home feed (cached forever in localStorage)
 // @author       You
 // @match        https://www.youtube.com/*
