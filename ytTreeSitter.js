@@ -6,7 +6,7 @@
 // @match        https://www.youtube.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @grant        none
-// @version      2026-12-08T16:19:24.365Z
+// @version      2026-12-08T16:27:15.931Z
 // @updateURL    https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/ytTreeSitter.js
 // @downloadURL https://raw.githubusercontent.com/grifinas/tampermonkey-dist/refs/heads/main/ytTreeSitter.js
 // ==/UserScript==

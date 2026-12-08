@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Highlight Selected Text
 // @namespace    https://tampermonkey.net/
-// @version      2026-12-08T16:19:24.365Z
+// @version      2026-12-08T16:27:15.931Z
 // @description  Highlight selected text with a red background using a keybind
 // @match        *://*/*
 // @grant        none

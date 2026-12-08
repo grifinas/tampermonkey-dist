@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Keyboard next/prev
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:19:24.365Z
+// @version      2026-12-08T16:27:15.931Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://rule34.xxx/*

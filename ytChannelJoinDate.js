@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT channel join date
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:19:24.365Z
+// @version      2026-12-08T16:27:15.931Z
 // @description  Show each channel's join date on the YouTube home feed (cached forever in localStorage)
 // @author       You
 // @match        https://www.youtube.com/*
@@ -44,11 +44,13 @@
       init_logger();
       var logger = new Logger("yt-join-date");
       var STORAGE_KEY = "tm-yt-channel-join-date";
+      var EXEMPT_STORAGE_KEY = "tm-yt-channel-join-date-exempt";
       var BADGE_CLASS = "tm-join-date";
       var MAX_CONCURRENT = 2;
       var RECENT_YEAR = 2024;
       var RECENT_FILTER = "grayscale(50%)";
       var cache = loadCache();
+      var exempt = new Set(loadExempt());
       var inFlight = /* @__PURE__ */ new Map();
       var failed = /* @__PURE__ */ new Set();
       var active = 0;
@@ -62,8 +64,50 @@
           childList: true,
           subtree: true
         });
+        installBadgeClickHandler();
         scan();
       })();
+      function installBadgeClickHandler() {
+        const badgeFrom = (e) => {
+          const t = e.target;
+          if (!(t instanceof Element)) return null;
+          const badge = t.closest(`.${BADGE_CLASS}`);
+          return badge && badge.dataset.recent === "1" ? badge : null;
+        };
+        for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "auxclick"]) {
+          window.addEventListener(
+            type,
+            (e) => {
+              if (!badgeFrom(e)) return;
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            },
+            true
+          );
+        }
+        window.addEventListener(
+          "click",
+          (e) => {
+            const badge = badgeFrom(e);
+            if (!badge) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            toggleExempt(badge.dataset.channel);
+          },
+          true
+        );
+      }
+      function toggleExempt(key) {
+        if (exempt.has(key)) exempt.delete(key);
+        else exempt.add(key);
+        logger.log(exempt.has(key) ? "exempted" : "un-exempted", key);
+        saveExempt();
+        document.querySelectorAll(`.${BADGE_CLASS}`).forEach((badge) => {
+          const item = badge.closest("ytd-rich-item-renderer");
+          const entry = cache[key];
+          if (badge.dataset.channel === key && item && entry) render(item, badge, entry);
+        });
+      }
       function scheduleScan() {
         if (scanScheduled) return;
         scanScheduled = true;
@@ -91,7 +135,7 @@
           let badge = item.querySelector(`.${BADGE_CLASS}`);
           if (badge && badge.dataset.channel === key) {
             const entry = cache[key];
-            if (entry) setThumbnailFilter(item, isRecent(entry) ? RECENT_FILTER : "");
+            if (entry) setThumbnailFilter(item, shouldFilter(key, entry) ? RECENT_FILTER : "");
             return;
           }
           if (!badge) {
@@ -103,6 +147,9 @@
             link.insertAdjacentElement("afterend", badge);
           }
           badge.dataset.channel = key;
+          badge.dataset.recent = "0";
+          badge.removeAttribute("title");
+          badge.style.cursor = "";
           const cached = cache[key];
           if (cached) {
             stats.cached++;
@@ -142,11 +189,24 @@
         return "/" + (key.startsWith("@") ? key.toLowerCase() : key);
       }
       function render(item, badge, entry) {
-        badge.textContent = entry.year === null ? "" : ` (${entry.year})`;
-        setThumbnailFilter(item, isRecent(entry) ? RECENT_FILTER : "");
+        const key = badge.dataset.channel;
+        const recent = isRecent(entry);
+        const isExempt = exempt.has(key);
+        badge.textContent = entry.year === null ? "" : ` (${entry.year}${recent && isExempt ? " \u2713" : ""})`;
+        badge.dataset.recent = recent ? "1" : "0";
+        badge.style.cursor = recent ? "pointer" : "";
+        if (recent) {
+          badge.title = isExempt ? "Exempt from thumbnail filter. Click to undo." : "Click to exempt this channel from the thumbnail filter";
+        } else {
+          badge.removeAttribute("title");
+        }
+        setThumbnailFilter(item, shouldFilter(key, entry) ? RECENT_FILTER : "");
       }
       function isRecent(entry) {
         return entry.year !== null && entry.year >= RECENT_YEAR;
+      }
+      function shouldFilter(key, entry) {
+        return isRecent(entry) && !exempt.has(key);
       }
       function setThumbnailFilter(item, filter) {
         item.querySelectorAll("yt-thumbnail-view-model img, ytd-thumbnail img").forEach((img) => {
@@ -203,6 +263,22 @@
         } catch (e) {
           console.log("[yt-join-date] failed to load cache", e);
           return {};
+        }
+      }
+      function loadExempt() {
+        try {
+          const list = JSON.parse(localStorage.getItem(EXEMPT_STORAGE_KEY) || "[]");
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          console.log("[yt-join-date] failed to load exemptions", e);
+          return [];
+        }
+      }
+      function saveExempt() {
+        try {
+          localStorage.setItem(EXEMPT_STORAGE_KEY, JSON.stringify(Array.from(exempt)));
+        } catch (e) {
+          logger.log("FAILED to save exemptions", e);
         }
       }
       function saveCache() {
