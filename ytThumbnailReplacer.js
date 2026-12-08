@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT thumbnail replacer
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T15:53:21.276Z
+// @version      2026-12-08T16:19:24.365Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*
@@ -66,12 +66,31 @@
     }
   });
 
+  // src/lib/logger.ts
+  var Logger;
+  var init_logger = __esm({
+    "src/lib/logger.ts"() {
+      "use strict";
+      Logger = class {
+        constructor(prefix) {
+          this.prefix = prefix;
+          this.log("initialized");
+        }
+        log(...args) {
+          console.log(`[${this.prefix}]`, ...args);
+        }
+      };
+    }
+  });
+
   // src/entry/ytThumbnailReplacer.ts
   var require_ytThumbnailReplacer = __commonJS({
     "src/entry/ytThumbnailReplacer.ts"() {
       init_qq();
       init_string();
       init_debounce();
+      init_logger();
+      var logger = new Logger("yt-thumbnail-replacer");
       (function() {
         "use strict";
         hookOnContent();
@@ -91,6 +110,7 @@
         }
       }
       function handleListLoad() {
+        logger.log("handling list load");
         const thumbnails = Array.from(qq("yt-thumbnail-view-model img"));
         thumbnails.forEach((thumbnail) => {
           const { src } = thumbnail;
@@ -99,12 +119,11 @@
             const url = new URL(src);
             const [pathPart] = splitAtLast(url.pathname, "/");
             thumbnail.src = `https://${url.hostname}${pathPart}/hq3.jpg${url.search}`;
-            thumbnail.style = "border-left: 2px solid green;";
+            thumbnail.style.borderLeft = "2px solid green";
           } catch (e) {
             console.log("Failed to make url for", thumbnail, e);
           }
         });
-        setTimeout(handleListLoad, 1e3);
       }
     }
   });

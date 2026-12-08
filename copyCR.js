@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy CR
 // @namespace    http://tampermonkey.net/
-// @version      2026-07-12T15:53:21.276Z
+// @version      2026-12-08T16:19:24.365Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://code.amazon.com/reviews/*
