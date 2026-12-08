@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT thumbnail replacer
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:27:15.931Z
+// @version      2026-12-08T16:40:15.780Z
 // @description  try to take over the world!
 // @author       You
 // @match        https://www.youtube.com/*

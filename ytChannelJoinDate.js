@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YT channel join date
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-08T16:27:15.931Z
+// @version      2026-12-08T16:40:15.780Z
 // @description  Show each channel's join date on the YouTube home feed (cached forever in localStorage)
 // @author       You
 // @match        https://www.youtube.com/*
@@ -102,9 +102,12 @@
         else exempt.add(key);
         logger.log(exempt.has(key) ? "exempted" : "un-exempted", key);
         saveExempt();
+        rerenderChannel(key);
+      }
+      function rerenderChannel(key) {
+        const entry = cache[key];
         document.querySelectorAll(`.${BADGE_CLASS}`).forEach((badge) => {
           const item = badge.closest("ytd-rich-item-renderer");
-          const entry = cache[key];
           if (badge.dataset.channel === key && item && entry) render(item, badge, entry);
         });
       }

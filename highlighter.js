@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Highlight Selected Text
 // @namespace    https://tampermonkey.net/
-// @version      2026-12-08T16:27:15.931Z
+// @version      2026-12-08T16:40:15.780Z
 // @description  Highlight selected text with a red background using a keybind
 // @match        *://*/*
 // @grant        none
@@ -233,9 +233,26 @@
   });
 
   // src/lib/keybind.ts
+  function compileModifiers(combo) {
+    const parts = typeof combo === "string" ? combo.split("+") : combo;
+    let mask = 0;
+    for (const raw of parts) {
+      const part = raw.trim().toLowerCase();
+      if (!part) continue;
+      const bit = MOD_NAMES[part];
+      if (bit === void 0) {
+        throw new Error(`keybind: unknown modifier "${raw}" in "${parts.join("+")}"`);
+      }
+      mask |= bit;
+    }
+    return mask;
+  }
+  function eventModifiers(event) {
+    return (event.ctrlKey ? 1 /* Ctrl */ : 0) | (event.shiftKey ? 2 /* Shift */ : 0) | (event.metaKey ? 4 /* Meta */ : 0) | (event.altKey ? 8 /* Alt */ : 0);
+  }
   function initBindings() {
     const result = {};
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 16; i++) {
       result[i] = {};
     }
     return result;
@@ -246,18 +263,16 @@
       key: "+"
     };
     const parts = combo.split("+").map((p) => p.trim().toLowerCase());
-    const shift = parts.findIndex((p) => p === "shift") > -1 ? 2 /* Shift */ : 0;
-    const ctrl = parts.findIndex((p) => p === "ctrl") > -1 ? 1 /* Ctrl */ : 0;
-    const meta = parts.findIndex((p) => p === "meta") > -1 ? 4 /* Meta */ : 0;
     const last = parts[parts.length - 1];
     return {
-      mod: meta + shift + ctrl,
-      key: last.toLowerCase()
+      // The key itself may be a modifier too (e.g. keyhold("ctrl+shift")), so it counts as well
+      mod: compileModifiers(parts.slice(0, -1)) | (MOD_NAMES[last] || 0),
+      key: last
     };
   }
   function eventToStroke(event) {
     return {
-      mod: (event.metaKey ? 4 /* Meta */ : 0) + (event.shiftKey ? 2 /* Shift */ : 0) + (event.ctrlKey ? 1 /* Ctrl */ : 0),
+      mod: eventModifiers(event),
       key: event.key.toLowerCase()
     };
   }
@@ -282,10 +297,16 @@
       }
     });
   }
-  var bindings;
+  var MOD_NAMES, bindings;
   var init_keybind = __esm({
     "src/lib/keybind.ts"() {
       "use strict";
+      MOD_NAMES = {
+        ctrl: 1 /* Ctrl */,
+        shift: 2 /* Shift */,
+        meta: 4 /* Meta */,
+        alt: 8 /* Alt */
+      };
       bindings = initBindings();
     }
   });
